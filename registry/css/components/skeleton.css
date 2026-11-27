@@ -1,0 +1,13 @@
+@layer components {
+  @keyframes ui-skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  .ui-skeleton {
+    display: block;
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-skeleton-bg);
+    animation: ui-skeleton-pulse 1.5s ease-in-out infinite;
+  }
+}

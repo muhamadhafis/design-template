@@ -1,0 +1,190 @@
+{
+  "version": "0.1.0",
+  "base": {
+    "css": [
+      "registry/css/tokens.css",
+      "registry/css/base.css"
+    ]
+  },
+  "components": {
+    "app-shell": {
+      "css": "registry/css/components/app-shell.css",
+      "react": "registry/react/app-shell.tsx",
+      "blade": "registry/blade/app-shell.blade.php",
+      "registryDependencies": ["button"],
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
+    },
+    "button": {
+      "css": "registry/css/components/button.css",
+      "react": "registry/react/button.tsx",
+      "blade": "registry/blade/button.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "calendar": {
+      "css": "registry/css/components/calendar.css",
+      "react": "registry/react/calendar.tsx",
+      "blade": "registry/blade/calendar.blade.php",
+      "registryDependencies": ["button", "select"],
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
+    },
+    "checkbox": {
+      "css": "registry/css/components/checkbox.css",
+      "react": "registry/react/checkbox.tsx",
+      "blade": "registry/blade/checkbox.blade.php",
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
+    },
+    "label": {
+      "css": "registry/css/components/label.css",
+      "react": "registry/react/label.tsx",
+      "blade": "registry/blade/label.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "field": {
+      "css": "registry/css/components/field.css",
+      "react": "registry/react/field.tsx",
+      "blade": "registry/blade/field.blade.php",
+      "registryDependencies": ["label"],
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "file-preview": {
+      "css": "registry/css/components/file-preview.css",
+      "react": "registry/react/file-preview.tsx",
+      "blade": "registry/blade/file-preview.blade.php",
+      "registryDependencies": ["button", "dialog"],
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
+    },
+    "input": {
+      "css": "registry/css/components/input.css",
+      "react": "registry/react/input.tsx",
+      "blade": "registry/blade/input.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "textarea": {
+      "css": "registry/css/components/textarea.css",
+      "react": "registry/react/textarea.tsx",
+      "blade": "registry/blade/textarea.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "search": {
+      "css": "registry/css/components/search.css",
+      "react": "registry/react/search.tsx",
+      "blade": "registry/blade/search.blade.php",
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
+    },
+    "input-media": {
+      "css": "registry/css/components/input-media.css",
+      "react": "registry/react/input-media.tsx",
+      "blade": "registry/blade/input-media.blade.php",
+      "registryDependencies": ["dialog"],
+      "dependencies": { "react": ["xlsx", "mammoth"], "blade": ["alpinejs"] }
+    },
+    "select": {
+      "css": "registry/css/components/select.css",
+      "react": "registry/react/select.tsx",
+      "blade": "registry/blade/select.blade.php",
+      "registryDependencies": ["field"],
+      "dependencies": { "react": ["@radix-ui/react-select"], "blade": ["alpinejs"] }
+    },
+    "radio": {
+      "css": "registry/css/components/radio.css",
+      "react": "registry/react/radio.tsx",
+      "blade": "registry/blade/radio.blade.php",
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
+    },
+    "time-picker": {
+      "css": "registry/css/components/time-picker.css",
+      "react": "registry/react/time-picker.tsx",
+      "blade": "registry/blade/time-picker.blade.php",
+      "registryDependencies": ["button", "select"],
+      "dependencies": { "react": ["@radix-ui/react-select"], "blade": ["alpinejs"] }
+    },
+    "card": {
+      "css": "registry/css/components/card.css",
+      "react": "registry/react/card.tsx",
+      "blade": "registry/blade/card.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "stat-card": {
+      "css": "registry/css/components/stat-card.css",
+      "react": "registry/react/stat-card.tsx",
+      "blade": "registry/blade/stat-card.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "table": {
+      "css": "registry/css/components/table.css",
+      "react": "registry/react/table.tsx",
+      "blade": "registry/blade/table.blade.php",
+      "registryDependencies": ["button", "checkbox", "empty-state", "input", "search", "select"],
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
+    },
+    "progress": {
+      "css": "registry/css/components/progress.css",
+      "react": "registry/react/progress.tsx",
+      "blade": "registry/blade/progress.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "skeleton": {
+      "css": "registry/css/components/skeleton.css",
+      "react": "registry/react/skeleton.tsx",
+      "blade": "registry/blade/skeleton.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "empty-state": {
+      "css": "registry/css/components/empty-state.css",
+      "react": "registry/react/empty-state.tsx",
+      "blade": "registry/blade/empty-state.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "tabs": {
+      "css": "registry/css/components/tabs.css",
+      "react": "registry/react/tabs.tsx",
+      "blade": "registry/blade/tabs.blade.php",
+      "dependencies": { "react": ["@radix-ui/react-tabs"], "blade": ["alpinejs"] }
+    },
+    "chart": {
+      "css": "registry/css/components/chart.css",
+      "react": "registry/react/chart.tsx",
+      "blade": "registry/blade/chart.blade.php",
+      "dependencies": { "react": ["chart.js"], "blade": ["alpinejs", "chart.js"] }
+    },
+    "alert": {
+      "css": "registry/css/components/alert.css",
+      "react": "registry/react/alert.tsx",
+      "blade": "registry/blade/alert.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "dialog": {
+      "css": "registry/css/components/dialog.css",
+      "react": "registry/react/dialog.tsx",
+      "blade": "registry/blade/dialog.blade.php",
+      "registryDependencies": ["button"],
+      "dependencies": { "react": ["@radix-ui/react-dialog"], "blade": ["alpinejs"] }
+    },
+    "toast": {
+      "css": "registry/css/components/toast.css",
+      "react": "registry/react/toast.tsx",
+      "blade": "registry/blade/toast.blade.php",
+      "registryDependencies": ["button"],
+      "dependencies": { "react": ["@radix-ui/react-toast"], "blade": ["alpinejs"] }
+    },
+    "navbar": {
+      "css": "registry/css/components/navbar.css",
+      "react": "registry/react/navbar.tsx",
+      "blade": "registry/blade/navbar.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "auth-card": {
+      "css": "registry/css/components/auth-card.css",
+      "react": "registry/react/auth-card.tsx",
+      "blade": "registry/blade/auth-card.blade.php",
+      "registryDependencies": ["button", "card", "checkbox", "field", "input", "tabs"],
+      "dependencies": { "react": ["@radix-ui/react-tabs"], "blade": ["alpinejs"] }
+    },
+    "account-profile": {
+      "css": "registry/css/components/account-profile.css",
+      "react": "registry/react/account-profile.tsx",
+      "blade": "registry/blade/account-profile.blade.php",
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
+    }
+  }
+}

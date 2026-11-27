@@ -1,0 +1,114 @@
+@import "../../../registry/css/tokens.css";
+@import "../../../registry/css/base.css";
+@import "../../../registry/css/components/app-shell.css";
+@import "../../../registry/css/components/button.css";
+@import "../../../registry/css/components/calendar.css";
+@import "../../../registry/css/components/checkbox.css";
+@import "../../../registry/css/components/label.css";
+@import "../../../registry/css/components/field.css";
+@import "../../../registry/css/components/file-preview.css";
+@import "../../../registry/css/components/input.css";
+@import "../../../registry/css/components/textarea.css";
+@import "../../../registry/css/components/search.css";
+@import "../../../registry/css/components/input-media.css";
+@import "../../../registry/css/components/select.css";
+@import "../../../registry/css/components/radio.css";
+@import "../../../registry/css/components/time-picker.css";
+@import "../../../registry/css/components/card.css";
+@import "../../../registry/css/components/stat-card.css";
+@import "../../../registry/css/components/table.css";
+@import "../../../registry/css/components/progress.css";
+@import "../../../registry/css/components/skeleton.css";
+@import "../../../registry/css/components/empty-state.css";
+@import "../../../registry/css/components/tabs.css";
+@import "../../../registry/css/components/chart.css";
+@import "../../../registry/css/components/alert.css";
+@import "../../../registry/css/components/dialog.css";
+@import "../../../registry/css/components/toast.css";
+@import "../../../registry/css/components/navbar.css";
+@import "../../../registry/css/components/auth-card.css";
+@import "../../../registry/css/components/account-profile.css";
+
+.sc-shell-preview {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  overflow: hidden;
+}
+
+.sc-shell-preview .ui-shell {
+  min-height: 20rem;
+}
+
+.sc-shell {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-surface);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+@media (max-width: 639px) {
+  .sc-topbar {
+    position: static;
+  }
+}
+
+.sc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sc-size-select {
+  width: auto;
+  min-width: 7.5rem;
+}
+
+.sc-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.sc-section-title {
+  margin: 0;
+  font-size: var(--ui-text-lg);
+  font-weight: 700;
+}
+
+.sc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sc-code {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--ui-radius-md);
+  border: 1px solid var(--ui-border);
+  background-color: var(--ui-muted);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-text-xs);
+  overflow-x: auto;
+}

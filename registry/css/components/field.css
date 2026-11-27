@@ -1,0 +1,20 @@
+@layer components {
+  .ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    width: 100%;
+  }
+
+  .ui-field-hint {
+    margin: 0;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-muted-fg);
+  }
+
+  .ui-field-error {
+    margin: 0;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-destructive);
+  }
+}

@@ -1,0 +1,39 @@
+@layer components {
+  .ui-auth-card {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+
+  .ui-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin-top: 0.75rem;
+  }
+
+  .ui-auth-subtitle {
+    margin: 0.25rem 0 0;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-muted-fg);
+  }
+
+  .ui-auth-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .ui-auth-link {
+    font-size: var(--ui-text-xs);
+    font-weight: 500;
+    color: var(--ui-primary);
+    text-decoration: none;
+  }
+
+  .ui-auth-link:hover {
+    text-decoration: underline;
+  }
+}

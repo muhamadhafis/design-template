@@ -1,0 +1,67 @@
+@layer components {
+  .ui-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-lg);
+    background-color: var(--ui-surface);
+    box-shadow: var(--ui-shadow-sm);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .ui-stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .ui-stat-card-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--ui-text-xs);
+    font-weight: 500;
+    color: var(--ui-muted-fg);
+  }
+
+  .ui-stat-card-value {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ui-fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-stat-card-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: var(--ui-text-xs);
+    font-weight: 500;
+  }
+
+  .ui-stat-card-trend[data-trend="up"],
+  .ui-stat-card-trend[data-sentiment="positive"] { color: var(--ui-success); }
+  .ui-stat-card-trend[data-trend="down"],
+  .ui-stat-card-trend[data-sentiment="negative"] { color: var(--ui-destructive); }
+  .ui-stat-card-trend[data-trend="neutral"],
+  .ui-stat-card-trend[data-sentiment="neutral"] { color: var(--ui-muted-fg); }
+
+  .ui-stat-card[data-size="xs"] .ui-stat-card-value,
+  .ui-stat-card[data-size="sm"] .ui-stat-card-value { font-size: 1.25rem; }
+  .ui-stat-card[data-size="lg"] .ui-stat-card-value { font-size: 1.875rem; }
+  .ui-stat-card[data-size="xl"] .ui-stat-card-value { font-size: 2.25rem; }
+}

@@ -1,0 +1,49 @@
+@layer components {
+  @keyframes ui-empty-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .ui-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1.5rem;
+    border: 1px dashed var(--ui-border);
+    border-radius: var(--ui-radius-lg);
+    background-color: var(--ui-surface);
+    text-align: center;
+    animation: ui-empty-in 180ms ease-out;
+  }
+
+  .ui-empty[data-variant="error"] {
+    border-color: var(--ui-destructive);
+    background-color: var(--ui-destructive-soft);
+  }
+
+  .ui-empty[data-variant="error"] .ui-empty-title {
+    color: var(--ui-destructive);
+  }
+
+  .ui-empty-title {
+    margin: 0;
+    font-size: var(--ui-text-md);
+    font-weight: 600;
+    color: var(--ui-fg);
+  }
+
+  .ui-empty-description {
+    margin: 0;
+    max-width: 24rem;
+    font-size: var(--ui-text-sm);
+    color: var(--ui-muted-fg);
+  }
+
+  .ui-empty-actions {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+}

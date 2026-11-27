@@ -1,0 +1,89 @@
+@layer components {
+  .ui-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .ui-search-icon {
+    position: absolute;
+    left: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--ui-muted-fg);
+    pointer-events: none;
+  }
+
+  .ui-search-input {
+    width: 100%;
+    height: 2.25rem;
+    padding: 0 2.25rem 0 2.25rem;
+    border-radius: var(--ui-radius-md);
+    border: 1px solid var(--ui-border-strong);
+    background-color: var(--ui-input-bg);
+    color: var(--ui-fg);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-text-sm);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .ui-search-input::-webkit-search-cancel-button,
+  .ui-search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .ui-search-input:focus-visible {
+    outline: none;
+    border-color: var(--ui-ring);
+    box-shadow: 0 0 0 2px var(--ui-primary-soft);
+  }
+
+  @keyframes ui-clear-in {
+    from {
+      opacity: 0;
+      transform: translateY(-50%) scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+  }
+
+  .ui-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: none;
+    border-radius: var(--ui-radius-sm);
+    background: transparent;
+    color: var(--ui-muted-fg);
+    cursor: pointer;
+    animation: ui-clear-in 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ui-search-clear:hover {
+    background-color: var(--ui-muted);
+    color: var(--ui-fg);
+  }
+
+  .ui-search[data-size="xs"] .ui-search-input { height: 1.75rem; font-size: var(--ui-text-xs); }
+  .ui-search[data-size="sm"] .ui-search-input { height: 2rem; font-size: var(--ui-text-xs); }
+  .ui-search[data-size="md"] .ui-search-input { height: 2.25rem; font-size: var(--ui-text-sm); }
+  .ui-search[data-size="lg"] .ui-search-input { height: 2.625rem; font-size: var(--ui-text-md); }
+  .ui-search[data-size="xl"] .ui-search-input { height: 3rem; font-size: var(--ui-text-lg); }
+
+  @media (max-width: 639px) {
+    .ui-search-input,
+    .ui-search[data-size] .ui-search-input {
+      font-size: 1rem;
+    }
+  }
+}

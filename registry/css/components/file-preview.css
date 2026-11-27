@@ -1,0 +1,191 @@
+@layer components {
+  .ui-file-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .ui-file-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-surface);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .ui-file-item:hover {
+    border-color: var(--ui-border-strong);
+  }
+
+  .ui-file-thumb {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--ui-radius-sm);
+    background-color: var(--ui-surface-2);
+    color: var(--ui-primary-soft-fg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .ui-file-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ui-file-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-file-name {
+    margin: 0;
+    font-size: var(--ui-text-sm);
+    font-weight: 500;
+    color: var(--ui-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-file-size {
+    margin: 0.125rem 0 0;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-muted-fg);
+  }
+
+  .ui-file-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .ui-file-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ui-muted-fg);
+    cursor: pointer;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+
+  .ui-file-icon-btn:hover {
+    background-color: var(--ui-surface-2);
+    color: var(--ui-fg);
+  }
+
+  .ui-file-preview-media {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-surface-2);
+  }
+
+  .ui-file-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-sm);
+    background-color: var(--ui-surface);
+    color: var(--ui-fg);
+    font-size: var(--ui-text-xs);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .ui-file-link-btn:hover {
+    background-color: var(--ui-surface-2);
+    border-color: var(--ui-border-strong);
+  }
+
+  .ui-file-gallery-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--ui-border);
+  }
+
+  .ui-file-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--ui-radius-full);
+    border: 1px solid var(--ui-border);
+    background-color: var(--ui-surface);
+    color: var(--ui-fg);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .ui-file-nav-btn:hover {
+    background-color: var(--ui-surface-2);
+    border-color: var(--ui-border-strong);
+  }
+
+  .ui-file-nav-btn:focus-visible {
+    outline: 2px solid var(--ui-ring);
+    outline-offset: 2px;
+  }
+
+  .ui-file-gallery-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0.125rem;
+  }
+
+  .ui-file-gallery-thumb {
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0.125rem;
+    border: 1.5px solid var(--ui-border);
+    border-radius: var(--ui-radius-sm);
+    background-color: var(--ui-surface-2);
+    color: var(--ui-fg);
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    font-size: 0.625rem;
+    font-weight: 700;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .ui-file-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ui-file-gallery-thumb[data-active="true"] {
+    border-color: var(--ui-primary);
+    box-shadow: 0 0 0 2px var(--ui-primary-soft);
+  }
+}

@@ -1,0 +1,207 @@
+@layer components {
+  .ui-calendar {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-lg);
+    background-color: var(--ui-surface);
+    box-shadow: var(--ui-shadow-sm);
+    max-width: 100%;
+  }
+
+  .ui-calendar-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .ui-calendar-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .ui-calendar-month-select {
+    width: 8rem;
+  }
+
+  .ui-calendar-year-select {
+    width: 5.75rem;
+  }
+
+  .ui-calendar-select {
+    height: 2rem;
+    padding: 0 0.625rem;
+    border-radius: var(--ui-radius-md);
+    border: 1px solid var(--ui-border-strong);
+    background-color: var(--ui-input-bg);
+    color: var(--ui-fg);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-text-xs);
+    font-weight: 500;
+  }
+
+  .ui-calendar-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .ui-calendar-month {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ui-calendar-month-title {
+    margin: 0;
+    text-align: center;
+    font-size: var(--ui-text-sm);
+    font-weight: 600;
+    color: var(--ui-fg);
+  }
+
+  .ui-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.125rem;
+  }
+
+  .ui-calendar[data-mode="range"] .ui-calendar-grid {
+    touch-action: none;
+  }
+
+  .ui-calendar-weekday {
+    text-align: center;
+    padding: 0.25rem 0;
+    font-size: var(--ui-text-xs);
+    font-weight: 500;
+    color: var(--ui-muted-fg);
+  }
+
+  .ui-calendar-day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.125rem;
+    border: none;
+    border-radius: var(--ui-radius-sm);
+    background: transparent;
+    color: var(--ui-fg);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-text-xs);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .ui-calendar-day:hover:not(:disabled):not([data-state="selected"]):not([data-state="range-start"]):not([data-state="range-end"]):not([data-state="range-single"]) {
+    background-color: var(--ui-surface-2);
+  }
+
+  .ui-calendar-day[data-state="selected"],
+  .ui-calendar-day[data-state="range-start"],
+  .ui-calendar-day[data-state="range-end"],
+  .ui-calendar-day[data-state="range-single"] {
+    background-color: var(--ui-primary);
+    color: var(--ui-primary-fg);
+    font-weight: 600;
+  }
+
+  .ui-calendar-day[data-state="range-start"] {
+    border-radius: var(--ui-radius-sm) 0 0 var(--ui-radius-sm);
+  }
+
+  .ui-calendar-day[data-state="range-end"] {
+    border-radius: 0 var(--ui-radius-sm) var(--ui-radius-sm) 0;
+  }
+
+  .ui-calendar-day[data-state="range-single"] {
+    border-radius: var(--ui-radius-sm);
+  }
+
+  .ui-calendar-day[data-state="in-range"] {
+    background-color: var(--ui-primary-soft);
+    color: var(--ui-primary-soft-fg);
+    border-radius: 0;
+  }
+
+  .ui-calendar-day[data-today="true"] {
+    box-shadow: inset 0 0 0 1px var(--ui-primary);
+  }
+
+  .ui-calendar-day:disabled {
+    opacity: 0.35;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  .ui-calendar-today-btn {
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid var(--ui-border);
+    background-color: var(--ui-surface);
+    color: var(--ui-fg);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .ui-calendar-today-btn:hover {
+    background-color: var(--ui-surface-2);
+  }
+
+  @media (max-width: 639px) {
+    .ui-calendar {
+      display: flex;
+      width: 100%;
+    }
+
+    .ui-calendar-header {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ui-calendar-controls {
+      display: contents;
+    }
+
+    .ui-calendar-month-select {
+      grid-column: 1;
+      grid-row: 1;
+      width: 100%;
+    }
+
+    .ui-calendar-header > .ui-btn:first-of-type {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .ui-calendar-header > .ui-btn:last-of-type {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .ui-calendar-year-select {
+      grid-column: 1;
+      grid-row: 2;
+      width: 100%;
+    }
+
+    .ui-calendar-controls > .ui-btn {
+      grid-column: 2 / 4;
+      grid-row: 2;
+      width: 100%;
+    }
+  }
+}

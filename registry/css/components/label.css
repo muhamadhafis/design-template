@@ -1,0 +1,21 @@
+@layer components {
+  .ui-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--ui-text-sm);
+    font-weight: 500;
+    color: var(--ui-fg);
+    line-height: 1.25;
+  }
+
+  .ui-label[data-size="xs"] { font-size: var(--ui-text-xs); }
+  .ui-label[data-size="sm"] { font-size: var(--ui-text-xs); }
+  .ui-label[data-size="md"] { font-size: var(--ui-text-sm); }
+  .ui-label[data-size="lg"] { font-size: var(--ui-text-md); }
+  .ui-label[data-size="xl"] { font-size: var(--ui-text-lg); }
+
+  .ui-label-required {
+    color: var(--ui-destructive);
+  }
+}

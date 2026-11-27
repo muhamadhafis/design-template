@@ -1,0 +1,88 @@
+@layer components {
+  .ui-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ui-radio-group[data-orientation="horizontal"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .ui-radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--ui-text-sm);
+    color: var(--ui-fg);
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .ui-radio-label[data-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ui-radio {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: var(--ui-radius-full);
+    border: 1.5px solid var(--ui-border-strong);
+    background-color: var(--ui-input-bg);
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    flex-shrink: 0;
+  }
+
+  .ui-radio-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: inherit;
+  }
+
+  .ui-radio-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--ui-radius-full);
+    background-color: var(--ui-primary);
+    transform: scale(0);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ui-radio[data-state="checked"] {
+    border-color: var(--ui-primary);
+  }
+
+  .ui-radio[data-state="checked"] .ui-radio-dot {
+    transform: scale(1);
+  }
+
+  .ui-radio:has(.ui-radio-input:focus-visible) {
+    box-shadow: 0 0 0 2px var(--ui-primary-soft);
+    border-color: var(--ui-ring);
+  }
+
+  .ui-radio-label[data-size="xs"] { font-size: var(--ui-text-xs); }
+  .ui-radio-label[data-size="xs"] .ui-radio { width: 0.9375rem; height: 0.9375rem; }
+  .ui-radio-label[data-size="xs"] .ui-radio-dot { width: 0.4375rem; height: 0.4375rem; }
+
+  .ui-radio-label[data-size="sm"] { font-size: var(--ui-text-xs); }
+  .ui-radio-label[data-size="sm"] .ui-radio { width: 1rem; height: 1rem; }
+
+  .ui-radio-label[data-size="lg"] { font-size: var(--ui-text-md); }
+  .ui-radio-label[data-size="lg"] .ui-radio { width: 1.25rem; height: 1.25rem; }
+  .ui-radio-label[data-size="lg"] .ui-radio-dot { width: 0.5625rem; height: 0.5625rem; }
+
+  .ui-radio-label[data-size="xl"] { font-size: var(--ui-text-lg); }
+  .ui-radio-label[data-size="xl"] .ui-radio { width: 1.375rem; height: 1.375rem; }
+  .ui-radio-label[data-size="xl"] .ui-radio-dot { width: 0.625rem; height: 0.625rem; }
+}

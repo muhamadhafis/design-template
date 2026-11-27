@@ -1,0 +1,82 @@
+@layer components {
+  .ui-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+
+  .ui-profile[data-variant="card"] {
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-lg);
+    background-color: var(--ui-surface);
+  }
+
+  .ui-profile-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: var(--ui-radius-full);
+    background-color: var(--ui-primary-soft);
+    color: var(--ui-primary-soft-fg);
+    font-size: var(--ui-text-xs);
+    font-weight: 600;
+    overflow: hidden;
+  }
+
+  .ui-profile[data-variant="card"] .ui-profile-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: var(--ui-text-sm);
+  }
+
+  .ui-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ui-profile-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .ui-profile-name {
+    font-size: var(--ui-text-sm);
+    font-weight: 600;
+    color: var(--ui-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-profile-role {
+    font-size: var(--ui-text-xs);
+    color: var(--ui-muted-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-profile-email {
+    font-size: var(--ui-text-xs);
+    color: var(--ui-muted-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-profile-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+  }
+}
