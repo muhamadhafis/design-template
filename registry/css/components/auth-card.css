@@ -5,6 +5,11 @@
     margin-inline: auto;
   }
 
+  .ui-auth-card .ui-tabs-list {
+    align-self: flex-start;
+    width: fit-content;
+  }
+
   .ui-auth-form {
     display: flex;
     flex-direction: column;

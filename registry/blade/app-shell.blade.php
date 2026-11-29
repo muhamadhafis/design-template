@@ -8,7 +8,7 @@
     sidebarOpen: false,
     sidebarCollapsed: {{ $defaultSidebarOpen ? 'false' : 'true' }},
     toggleSidebar() {
-      if (window.innerWidth >= 1024) {
+      if (window.matchMedia('(min-width: 1024px)').matches) {
         this.sidebarCollapsed = !this.sidebarCollapsed;
       } else {
         this.sidebarOpen = !this.sidebarOpen;
@@ -22,7 +22,11 @@
 >
   <div class="ui-shell-backdrop" x-on:click="sidebarOpen = false"></div>
 
-  <aside class="ui-shell-sidebar" aria-label="Sidebar navigation">
+  <aside
+    class="ui-shell-sidebar"
+    aria-label="Sidebar navigation"
+    x-on:click="if (!window.matchMedia('(min-width: 1024px)').matches && $event.target.closest('a.ui-sidebar-link, a.ui-sidebar-sublink')) sidebarOpen = false"
+  >
     @isset($sidebar)
       {{ $sidebar }}
     @endisset
@@ -94,7 +98,7 @@
           <path d="M3 12h18M3 6h18M3 18h18" />
         </svg>
       </x-ui.button>
-      <div style="flex: 1;">
+      <div style="flex: 1; min-width: 0; overflow-x: auto;">
         @isset($topbar)
           {{ $topbar }}
         @endisset

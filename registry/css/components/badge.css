@@ -1,0 +1,88 @@
+@layer components {
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--ui-font-sans);
+    font-weight: 500;
+    line-height: 1;
+    border-radius: var(--ui-radius-full);
+    border: 1px solid transparent;
+    white-space: nowrap;
+    padding: 0.25rem 0.625rem;
+    font-size: var(--ui-text-xs);
+    background-color: var(--ui-primary-soft);
+    color: var(--ui-primary-soft-fg);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .ui-badge[data-variant="default"] {
+    background-color: var(--ui-primary-soft);
+    color: var(--ui-primary-soft-fg);
+    border-color: var(--ui-primary-soft);
+  }
+
+  .ui-badge[data-variant="secondary"] {
+    background-color: var(--ui-muted);
+    color: var(--ui-fg);
+    border-color: var(--ui-border);
+  }
+
+  .ui-badge[data-variant="outline"] {
+    background-color: transparent;
+    border-color: var(--ui-border-strong);
+    color: var(--ui-fg);
+  }
+
+  .ui-badge[data-variant="destructive"] {
+    background-color: var(--ui-destructive-soft);
+    color: var(--ui-destructive);
+    border-color: var(--ui-destructive-soft);
+  }
+
+  .ui-badge[data-variant="success"] {
+    background-color: var(--ui-success-soft);
+    color: var(--ui-success);
+    border-color: var(--ui-success-soft);
+  }
+
+  .ui-badge[data-variant="warning"] {
+    background-color: var(--ui-warning-soft);
+    color: var(--ui-warning);
+    border-color: var(--ui-warning-soft);
+  }
+
+  .ui-badge[data-size="xs"] {
+    padding: 0.125rem 0.375rem;
+    font-size: var(--ui-text-xs);
+  }
+
+  .ui-badge[data-size="sm"] {
+    padding: 0.125rem 0.5rem;
+    font-size: var(--ui-text-xs);
+  }
+
+  .ui-badge[data-size="md"] {
+    padding: 0.25rem 0.625rem;
+    font-size: var(--ui-text-xs);
+  }
+
+  .ui-badge[data-size="lg"] {
+    padding: 0.375rem 0.75rem;
+    font-size: var(--ui-text-sm);
+  }
+
+  .ui-badge[data-size="xl"] {
+    padding: 0.5rem 0.875rem;
+    font-size: var(--ui-text-md);
+  }
+
+  .ui-badge-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--ui-radius-full);
+    background-color: currentColor;
+    flex-shrink: 0;
+  }
+}

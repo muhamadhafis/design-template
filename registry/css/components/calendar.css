@@ -46,9 +46,17 @@
   }
 
   .ui-calendar-months {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .ui-calendar-months {
+      flex-direction: row;
+      gap: 1.75rem;
+      align-items: flex-start;
+    }
   }
 
   .ui-calendar-month {

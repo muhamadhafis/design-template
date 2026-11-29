@@ -2,12 +2,112 @@ import * as React from "react";
 import { Button } from "./button";
 import { Dialog } from "./dialog";
 
+export type AttachedFileType = "image" | "pdf" | "video" | "doc" | "excel" | "word" | "code" | "text" | string;
+
 export interface AttachedFile {
   id: string;
   name: string;
   url: string;
   size?: string;
-  type?: "image" | "pdf" | "video" | "doc" | "excel" | "word";
+  type?: AttachedFileType;
+}
+
+export type FileKind = "image" | "video" | "pdf" | "code" | "excel" | "word" | "archive" | "text" | "other";
+
+export interface FileMeta {
+  ext: string;
+  kind: FileKind;
+  isTextPreviewable: boolean;
+}
+
+export function getFileMeta(file: AttachedFile): FileMeta {
+  const name = (file.name || "").trim();
+  const dot = name.lastIndexOf(".");
+  let rawExt = dot >= 0 ? name.slice(dot + 1).toLowerCase() : "";
+
+  if (name.toLowerCase().endsWith(".tar.gz")) rawExt = "tgz";
+
+  let ext = rawExt.toUpperCase();
+  let kind: FileKind = "other";
+
+  if (["yaml", "yml"].includes(rawExt)) {
+    ext = "YAML";
+    kind = "code";
+  } else if (["json", "xml", "toml", "sql", "sh", "bash", "zsh", "env", "ts", "tsx", "js", "jsx", "html", "css"].includes(rawExt)) {
+    kind = "code";
+  } else if (["txt", "log", "md", "markdown", "conf", "ini"].includes(rawExt)) {
+    kind = "text";
+  } else if (rawExt === "csv") {
+    kind = "excel";
+  } else if (["xlsx", "xls"].includes(rawExt) || file.type === "excel") {
+    ext = "XLSX";
+    kind = "excel";
+  } else if (["docx", "doc"].includes(rawExt) || file.type === "word") {
+    ext = "DOCX";
+    kind = "word";
+  } else if (rawExt === "pdf" || file.type === "pdf") {
+    ext = "PDF";
+    kind = "pdf";
+  } else if (["png", "jpg", "jpeg", "webp", "svg", "gif"].includes(rawExt) || file.type === "image") {
+    ext = rawExt === "jpeg" ? "JPG" : (rawExt.toUpperCase() || "IMG");
+    kind = "image";
+  } else if (["mp4", "webm", "mov", "mkv"].includes(rawExt) || file.type === "video") {
+    ext = rawExt.toUpperCase() || "VIDEO";
+    kind = "video";
+  } else if (["zip", "tar", "gz", "tgz", "rar", "7z"].includes(rawExt)) {
+    kind = "archive";
+  } else if (!rawExt) {
+    if (name.toLowerCase() === "dockerfile") {
+      ext = "DOCKER";
+      kind = "code";
+    } else if (name.toLowerCase() === "makefile") {
+      ext = "MAKE";
+      kind = "code";
+    } else if (file.type) {
+      if (file.type === "excel") ext = "XLSX";
+      else if (file.type === "word") ext = "DOCX";
+      else ext = file.type.toUpperCase();
+    } else {
+      ext = "FILE";
+    }
+  }
+
+  if (ext.length > 5) {
+    ext = ext.slice(0, 4);
+  }
+
+  const isTextPreviewable = kind === "code" || kind === "text" || rawExt === "csv";
+
+  return { ext, kind, isTextPreviewable };
+}
+
+function decodeFileContent(url: string): string | null {
+  if (!url) return null;
+  if (
+    url.startsWith("data:text/") ||
+    url.startsWith("data:application/json") ||
+    url.startsWith("data:application/xml") ||
+    url.startsWith("data:application/javascript")
+  ) {
+    const comma = url.indexOf(",");
+    if (comma >= 0) {
+      const meta = url.slice(0, comma);
+      const data = url.slice(comma + 1);
+      if (meta.includes(";base64")) {
+        try {
+          return atob(data);
+        } catch {
+          return null;
+        }
+      }
+      try {
+        return decodeURIComponent(data);
+      } catch {
+        return data;
+      }
+    }
+  }
+  return null;
 }
 
 export interface FilePreviewProps {
@@ -18,6 +118,8 @@ export interface FilePreviewProps {
 export function FilePreview({ files, className = "" }: FilePreviewProps) {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
   const [brokenIds, setBrokenIds] = React.useState<Record<string, boolean>>({});
+  const [textContent, setTextContent] = React.useState<string | null>(null);
+  const [copyDone, setCopyDone] = React.useState(false);
   const galleryStripRef = React.useRef<HTMLDivElement | null>(null);
   const activeFile = activeIndex !== null ? files[activeIndex] ?? null : null;
 
@@ -54,11 +156,60 @@ export function FilePreview({ files, className = "" }: FilePreviewProps) {
     el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [activeIndex]);
 
+  React.useEffect(() => {
+    if (!activeFile) {
+      setTextContent(null);
+      setCopyDone(false);
+      return;
+    }
+    const meta = getFileMeta(activeFile);
+    if (!meta.isTextPreviewable) {
+      setTextContent(null);
+      return;
+    }
+
+    const decoded = decodeFileContent(activeFile.url);
+    if (decoded !== null) {
+      setTextContent(decoded);
+      return;
+    }
+
+    if (
+      activeFile.url.startsWith("blob:") ||
+      activeFile.url.startsWith("http:") ||
+      activeFile.url.startsWith("https:") ||
+      activeFile.url.startsWith("/")
+    ) {
+      let cancelled = false;
+      fetch(activeFile.url)
+        .then((res) => (res.ok ? res.text() : Promise.reject(new Error(res.statusText))))
+        .then((text) => {
+          if (!cancelled) setTextContent(text);
+        })
+        .catch(() => {
+          if (!cancelled) setTextContent(null);
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+    setTextContent(null);
+  }, [activeFile]);
+
+  const handleCopy = () => {
+    if (!textContent) return;
+    navigator.clipboard?.writeText(textContent).then(() => {
+      setCopyDone(true);
+      setTimeout(() => setCopyDone(false), 2000);
+    });
+  };
+
   return (
     <>
       <div className={`ui-file-list ${className}`.trim()}>
         {files.map((file, idx) => {
-          const isImage = file.type === "image" && !brokenIds[file.id];
+          const meta = getFileMeta(file);
+          const isImage = meta.kind === "image" && !brokenIds[file.id];
           return (
             <div key={file.id} className="ui-file-item">
               <div className="ui-file-thumb">
@@ -115,11 +266,11 @@ export function FilePreview({ files, className = "" }: FilePreviewProps) {
         title={activeFile?.name ?? ""}
         description={
           activeFile && activeIndex !== null
-            ? `${activeIndex + 1} / ${files.length}${activeFile.size ? ` · ${activeFile.size}` : ""}`
+            ? `${activeIndex + 1} / ${files.length}${activeFile.size ? ` - ${activeFile.size}` : ""}`
             : undefined
         }
       >
-        {activeFile?.type === "image" && !brokenIds[activeFile.id] ? (
+        {activeFile && getFileMeta(activeFile).kind === "image" && !brokenIds[activeFile.id] ? (
           <img
             key={activeFile.id}
             src={activeFile.url}
@@ -127,7 +278,7 @@ export function FilePreview({ files, className = "" }: FilePreviewProps) {
             className="ui-file-preview-media"
             onError={() => markBroken(activeFile.id)}
           />
-        ) : activeFile?.type === "video" ? (
+        ) : activeFile && getFileMeta(activeFile).kind === "video" ? (
           <video
             key={activeFile.id}
             src={activeFile.url}
@@ -135,7 +286,7 @@ export function FilePreview({ files, className = "" }: FilePreviewProps) {
             playsInline
             className="ui-file-preview-media"
           />
-        ) : activeFile?.type === "pdf" ? (
+        ) : activeFile && getFileMeta(activeFile).kind === "pdf" ? (
           <iframe
             key={activeFile.id}
             src={activeFile.url}
@@ -143,6 +294,26 @@ export function FilePreview({ files, className = "" }: FilePreviewProps) {
             className="ui-file-preview-media"
             style={{ height: "68vh", border: "none" }}
           />
+        ) : activeFile && getFileMeta(activeFile).isTextPreviewable && textContent !== null ? (
+          <div className="ui-file-code-container">
+            <div className="ui-file-code-header">
+              <span className="ui-file-code-badge" data-kind={getFileMeta(activeFile).kind}>
+                {getFileMeta(activeFile).ext}
+              </span>
+              <span className="ui-file-code-name">{activeFile.name}</span>
+              <Button
+                variant="ghost"
+                size="xs"
+                onClick={handleCopy}
+                aria-label="Salin isi file"
+              >
+                {copyDone ? "Tersalin" : "Salin"}
+              </Button>
+            </div>
+            <pre className="ui-file-preview-code">
+              <code>{textContent}</code>
+            </pre>
+          </div>
         ) : (
           <p className="ui-field-hint">Preview tidak tersedia untuk tipe file ini. Gunakan tombol Download.</p>
         )}
@@ -162,23 +333,28 @@ export function FilePreview({ files, className = "" }: FilePreviewProps) {
               </button>
             ) : null}
             <div ref={galleryStripRef} className="ui-file-gallery-strip">
-              {files.map((file, idx) => (
-                <button
-                  key={file.id}
-                  type="button"
-                  className="ui-file-gallery-thumb"
-                  data-active={idx === activeIndex ? "true" : "false"}
-                  title={file.name}
-                  aria-label={`Preview ${file.name}`}
-                  onClick={() => setActiveIndex(idx)}
-                >
-                  {file.type === "image" && !brokenIds[file.id] ? (
-                    <img src={file.url} alt={file.name} onError={() => markBroken(file.id)} />
-                  ) : (
-                    <span>{(file.type ?? "doc").toUpperCase()}</span>
-                  )}
-                </button>
-              ))}
+              {files.map((file, idx) => {
+                const meta = getFileMeta(file);
+                const isImage = meta.kind === "image" && !brokenIds[file.id];
+                return (
+                  <button
+                    key={file.id}
+                    type="button"
+                    className="ui-file-gallery-thumb"
+                    data-kind={meta.kind}
+                    data-active={idx === activeIndex ? "true" : "false"}
+                    title={file.name}
+                    aria-label={`Preview ${file.name}`}
+                    onClick={() => setActiveIndex(idx)}
+                  >
+                    {isImage ? (
+                      <img src={file.url} alt={file.name} onError={() => markBroken(file.id)} />
+                    ) : (
+                      <span>{meta.ext}</span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
             {files.length > 1 ? (
               <button

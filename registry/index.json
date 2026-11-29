@@ -185,6 +185,18 @@
       "react": "registry/react/account-profile.tsx",
       "blade": "registry/blade/account-profile.blade.php",
       "dependencies": { "react": [], "blade": ["alpinejs"] }
+    },
+    "badge": {
+      "css": "registry/css/components/badge.css",
+      "react": "registry/react/badge.tsx",
+      "blade": "registry/blade/badge.blade.php",
+      "dependencies": { "react": [], "blade": [] }
+    },
+    "switch": {
+      "css": "registry/css/components/switch.css",
+      "react": "registry/react/switch.tsx",
+      "blade": "registry/blade/switch.blade.php",
+      "dependencies": { "react": [], "blade": ["alpinejs"] }
     }
   }
 }

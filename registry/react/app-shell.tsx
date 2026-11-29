@@ -131,11 +131,37 @@ export function AppShell({
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = React.useState(!defaultSidebarOpen);
 
+  const isDesktop = () => {
+    if (typeof window === "undefined") return true;
+    return window.matchMedia("(min-width: 1024px)").matches;
+  };
+
   const toggleSidebar = () => {
-    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+    if (isDesktop()) {
       setSidebarCollapsed((c) => !c);
     } else {
       setSidebarOpen((o) => !o);
+    }
+  };
+
+  // Close mobile sidebar on Escape key
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSidebarOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  // Auto-close mobile drawer when navigation links are clicked
+  const handleSidebarClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (!isDesktop()) {
+      const target = e.target as HTMLElement;
+      if (target.closest("a.ui-sidebar-link, a.ui-sidebar-sublink")) {
+        setSidebarOpen(false);
+      }
     }
   };
 
@@ -146,7 +172,11 @@ export function AppShell({
       data-sidebar-collapsed={sidebarCollapsed}
     >
       <div className="ui-shell-backdrop" onClick={() => setSidebarOpen(false)} />
-      <aside className="ui-shell-sidebar" aria-label="Sidebar navigation">
+      <aside
+        className="ui-shell-sidebar"
+        aria-label="Sidebar navigation"
+        onClick={handleSidebarClick}
+      >
         {sidebar}
       </aside>
       <div className="ui-shell-main">
@@ -163,7 +193,7 @@ export function AppShell({
               <path d="M3 12h18M3 6h18M3 18h18" />
             </svg>
           </Button>
-          <div style={{ flex: 1 }}>{topbar}</div>
+          <div style={{ flex: 1, minWidth: 0, overflowX: "auto" }}>{topbar}</div>
         </header>
         <main className="ui-shell-content">{children}</main>
       </div>

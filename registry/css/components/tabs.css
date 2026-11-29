@@ -8,6 +8,8 @@
 
   .ui-tabs-list {
     display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
     align-items: center;
     gap: 0.25rem;
     padding: 0.25rem;

@@ -7,6 +7,54 @@
     files: @js($files),
     activeIndex: null,
     get active() { return this.activeIndex !== null ? (this.files[this.activeIndex] || null) : null; },
+    getExt(file) {
+      if (!file || !file.name) return (file?.type || 'FILE').toUpperCase();
+      const name = file.name.trim();
+      const dot = name.lastIndexOf('.');
+      let ext = dot >= 0 ? name.slice(dot + 1).toLowerCase() : '';
+      if (['yaml', 'yml'].includes(ext)) return 'YAML';
+      if (['xlsx', 'xls'].includes(ext) || file.type === 'excel') return 'XLSX';
+      if (['docx', 'doc'].includes(ext) || file.type === 'word') return 'DOCX';
+      if (ext === 'pdf' || file.type === 'pdf') return 'PDF';
+      if (['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif'].includes(ext) || file.type === 'image') return ext === 'jpeg' ? 'JPG' : (ext.toUpperCase() || 'IMG');
+      if (ext.length > 5) ext = ext.slice(0, 4);
+      return ext ? ext.toUpperCase() : (file.type ? file.type.toUpperCase() : 'FILE');
+    },
+    getKind(file) {
+      if (!file || !file.name) return 'other';
+      const name = file.name.trim().toLowerCase();
+      const dot = name.lastIndexOf('.');
+      const ext = dot >= 0 ? name.slice(dot + 1) : '';
+      if (['yaml', 'yml', 'json', 'xml', 'toml', 'sql', 'sh', 'env', 'ts', 'js'].includes(ext)) return 'code';
+      if (['txt', 'log', 'md'].includes(ext)) return 'code';
+      if (['xlsx', 'xls', 'csv'].includes(ext) || file.type === 'excel') return 'excel';
+      if (['docx', 'doc'].includes(ext) || file.type === 'word') return 'word';
+      if (ext === 'pdf' || file.type === 'pdf') return 'pdf';
+      if (['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif'].includes(ext) || file.type === 'image') return 'image';
+      if (['mp4', 'webm', 'mov'].includes(ext) || file.type === 'video') return 'video';
+      if (['zip', 'tar', 'gz', 'tgz'].includes(ext)) return 'archive';
+      return 'other';
+    },
+    isCode(file) {
+      return this.getKind(file) === 'code';
+    },
+    getText(file) {
+      if (!file || !file.url) return '';
+      if (file.url.startsWith('data:text/') || file.url.startsWith('data:application/json')) {
+        const comma = file.url.indexOf(',');
+        if (comma >= 0) {
+          const data = file.url.slice(comma + 1);
+          try { return decodeURIComponent(data); } catch (e) { return data; }
+        }
+      }
+      return file.url;
+    },
+    copyCode(file) {
+      const text = this.getText(file);
+      if (text && navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      }
+    },
     prevPreview() {
       if (this.activeIndex === null || this.files.length <= 1) return;
       this.openPreview((this.activeIndex - 1 + this.files.length) % this.files.length);
@@ -70,7 +118,7 @@
       <div class="ui-dialog-header">
         <div>
           <h3 class="ui-dialog-title" x-text="active ? active.name : ''"></h3>
-          <p class="ui-dialog-description" x-show="active" x-text="active ? `${activeIndex + 1} / ${files.length}${active.size ? ' · ' + active.size : ''}` : ''"></p>
+          <p class="ui-dialog-description" x-show="active" x-text="active ? `${activeIndex + 1} / ${files.length}${active.size ? ' - ' + active.size : ''}` : ''"></p>
         </div>
         <button type="button" class="ui-dialog-close" x-on:click="activeIndex = null" aria-label="Close preview">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -78,14 +126,32 @@
           </svg>
         </button>
       </div>
-      <template x-if="active && active.type === 'image'">
+      <template x-if="active && getKind(active) === 'image'">
         <img x-bind:src="active.url" x-bind:alt="active.name" class="ui-file-preview-media" />
       </template>
-      <template x-if="active && active.type === 'video'">
+      <template x-if="active && getKind(active) === 'video'">
         <video x-bind:src="active.url" controls playsinline class="ui-file-preview-media"></video>
       </template>
-      <template x-if="active && active.type === 'pdf'">
+      <template x-if="active && getKind(active) === 'pdf'">
         <iframe x-bind:src="active.url" class="ui-file-preview-media" style="height: 68vh; border: none;"></iframe>
+      </template>
+      <template x-if="active && isCode(active)">
+        <div class="ui-file-code-container">
+          <div class="ui-file-code-header">
+            <span class="ui-file-code-badge" :data-kind="getKind(active)" x-text="getExt(active)"></span>
+            <span class="ui-file-code-name" x-text="active.name"></span>
+            <button type="button" class="ui-file-icon-btn" x-on:click="copyCode(active)" aria-label="Salin isi file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            </button>
+          </div>
+          <pre class="ui-file-preview-code"><code x-text="getText(active)"></code></pre>
+        </div>
+      </template>
+      <template x-if="active && !['image', 'video', 'pdf'].includes(getKind(active)) && !isCode(active)">
+        <p class="ui-field-hint">Preview tidak tersedia untuk tipe file ini. Gunakan tombol Download.</p>
       </template>
       <div class="ui-file-gallery-bar" x-show="files.length > 0">
         <button type="button" class="ui-file-nav-btn" x-show="files.length > 1" x-on:click="prevPreview()" aria-label="File sebelumnya">
@@ -98,12 +164,13 @@
             <button
               type="button"
               class="ui-file-gallery-thumb"
+              x-bind:data-kind="getKind(file)"
               x-bind:data-active="idx === activeIndex ? 'true' : 'false'"
               x-bind:title="file.name"
               x-on:click="openPreview(idx)"
             >
-              <img x-show="file.type === 'image'" x-bind:src="file.url" x-bind:alt="file.name" />
-              <span x-show="file.type !== 'image'" x-text="(file.type || 'doc').toUpperCase()"></span>
+              <img x-show="getKind(file) === 'image'" x-bind:src="file.url" x-bind:alt="file.name" />
+              <span x-show="getKind(file) !== 'image'" x-text="getExt(file)"></span>
             </button>
           </template>
         </div>
